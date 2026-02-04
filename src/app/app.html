@@ -1,0 +1,36 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ title() }}</h1>
+    <p>Manage ward details and colors</p>
+  </header>
+
+  <main class="main-content">
+    <div class="toolbar">
+      <button mat-flat-button color="primary" (click)="openNewWardDialog()">
+        + Add New Ward
+      </button>
+    </div>
+
+    <div class="ward-list">
+      <div class="ward-card" *ngFor="let ward of wards; let i = index">
+        <div class="ward-color" [style.background-color]="ward.wardColour"></div>
+        <div class="ward-info">
+          <span class="ward-number">Ward {{ ward.ward }}</span>
+          <span class="ward-name">{{ ward.wardName }}</span>
+        </div>
+        <div class="ward-actions">
+          <button mat-stroked-button (click)="openEditWardDialog(i)">
+            Edit
+          </button>
+          <button mat-button color="warn" (click)="deleteWard(i)">
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="wards.length === 0">
+        <p>No wards added yet. Click "Add New Ward" to get started.</p>
+      </div>
+    </div>
+  </main>
+</div>

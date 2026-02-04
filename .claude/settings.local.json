@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\prabi\\\\Documents\\\\kendo-colorpicker\")",
+      "Bash(npx @angular/cli@latest new:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(timeout 15 npm start:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(npx ng add:*)"
+    ]
+  }
+}
